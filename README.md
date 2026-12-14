@@ -7,7 +7,7 @@
 ## What it does
 
 - Search and play anything on YouTube Music, with no account and no ads
-- Real-time synced lyrics over the blurred album art
+- Real-time synced lyrics
 - Playlists with your own covers, Liked Songs, history and followed artists
 - Artist pages, albums, mixes and song radio
 - Shows what you're playing on your Discord profile
