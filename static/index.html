@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Umbra</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/umbra.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <header class="topnav">
+    <a class="brand" href="#/" aria-label="Umbra, home"><img class="brand-mark" src="/static/img/umbra.svg" alt="">Umbra</a>
+
+    <div class="nav-arrows">
+      <button id="nav-back" class="icon-btn round" type="button" title="Back" aria-label="Go back">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button id="nav-forward" class="icon-btn round" type="button" title="Forward" aria-label="Go forward">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="top-center">
+      <a class="home-btn" href="#/" data-nav title="Home" aria-label="Home">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      </a>
+      <form id="search-form" class="search-box" role="search" autocomplete="off">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20.5 20.5l-4.6-4.6"/></svg>
+        <input id="search-input" type="search" placeholder="What do you want to play?" aria-label="Search songs">
+        <span class="search-sep" aria-hidden="true"></span>
+        <a class="explore-link" href="#/explore" data-nav title="Explore" aria-label="Explore">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z"/></svg>
+        </a>
+      </form>
+    </div>
+
+    <div class="nav-right">
+      <a class="icon-btn round" href="#/settings" data-nav title="Settings" aria-label="Settings">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1M15 5v4M9 10v4M17 15v4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar panel" aria-label="Your Library">
+      <div class="lib-head">
+        <a class="lib-title-link" href="#/library" data-nav title="Open Your Library">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v18M9 3v18M14 4l6.5 16.5"/></svg>
+          <span>Your Library</span>
+        </a>
+        <button id="new-playlist" class="icon-btn round" type="button" title="Create playlist" aria-label="Create playlist">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="lib-filter">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20.5 20.5l-4.6-4.6"/></svg>
+        <input id="lib-filter" type="search" placeholder="Search in Your Library" aria-label="Filter your library">
+      </div>
+      <nav id="library-list" class="lib-list"></nav>
+    </aside>
+
+    <main id="main-scroll" class="main-scroll panel">
+      <div id="view" class="view"></div>
+    </main>
+
+    <aside id="queue-panel" class="queue-panel panel" aria-label="Queue">
+      <div class="queue-head">
+        <h2>Queue</h2>
+        <button id="queue-close" class="icon-btn round" type="button" title="Close" aria-label="Close queue">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="queue-body" class="queue-body"></div>
+    </aside>
+  </div>
+
+  <footer id="player" class="player empty">
+    <div class="now-playing">
+      <img id="np-thumb" class="np-thumb" alt="">
+      <div class="np-text">
+        <a id="np-title" class="np-title" href="#/">Nothing playing</a>
+        <div id="np-artist" class="np-artist">Pick a song to start</div>
+      </div>
+      <div id="np-like" class="np-like"></div>
+    </div>
+
+    <div class="center-controls">
+      <div class="controls">
+        <button id="btn-shuffle" class="icon-btn toggle" type="button" aria-label="Shuffle">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        </button>
+        <button id="btn-prev" class="icon-btn" type="button" title="Previous (Shift+←)" aria-label="Previous">
+          <svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 5.1v13.8a.9.9 0 0 1-1.4.75L8.5 13v6.5h-3v-15h3V11l9.6-6.65a.9.9 0 0 1 1.4.75z"/></svg>
+        </button>
+        <button id="btn-play" class="play-main" type="button" aria-label="Play / pause"></button>
+        <button id="btn-next" class="icon-btn" type="button" title="Next (Shift+→)" aria-label="Next">
+          <svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 5.1v13.8a.9.9 0 0 0 1.4.75L15.5 13v6.5h3v-15h-3V11L5.9 4.35a.9.9 0 0 0-1.4.75z"/></svg>
+        </button>
+        <button id="btn-repeat" class="icon-btn toggle repeat" type="button" aria-label="Repeat">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+          <span class="repeat-one" aria-hidden="true">1</span>
+        </button>
+      </div>
+      <div class="progress">
+        <span id="t-cur" class="time">0:00</span>
+        <input id="seek" class="range seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek">
+        <span id="t-dur" class="time">0:00</span>
+      </div>
+    </div>
+
+    <div class="extras">
+      <a id="btn-lyrics" class="icon-btn toggle" href="#/lyrics" title="Lyrics" aria-label="Lyrics">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>
+      </a>
+      <button id="btn-queue" class="icon-btn toggle" type="button" title="Queue (Q)" aria-label="Queue">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13M3 12h13M3 18h8M16 15v6l5-3z"/></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute"></button>
+      <input id="volume" class="range volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+    </div>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

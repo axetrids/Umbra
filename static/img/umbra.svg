@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="g" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0.3" stop-color="#bdbdbd"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </radialGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.25"/></filter>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#000"/>
+  <g fill="none" stroke="url(#g)" filter="url(#soft)">
+    <circle cx="32" cy="32" r="27.0" stroke-width="2.7"/>
+    <circle cx="32" cy="32" r="22.3" stroke-width="2.2"/>
+    <circle cx="32" cy="32" r="18.5" stroke-width="1.8"/>
+    <circle cx="32" cy="32" r="15.5" stroke-width="1.4"/>
+    <circle cx="32" cy="32" r="13.2" stroke-width="1.05"/>
+    <circle cx="32" cy="32" r="11.5" stroke-width="0.75"/>
+    <circle cx="32" cy="32" r="10.3" stroke-width="0.5"/>
+  </g>
+</svg>

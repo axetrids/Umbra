@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+# Runtime settings and (optional) YouTube cookies - never commit these.
+data/
+cookies*.txt
+settings.json
+# Build output
+build/
+dist/
+*.spec
