@@ -22,24 +22,6 @@ Windows may show **"Windows protected your PC"**. That's because the app isn't
 code-signed (a certificate costs money), not because anything was detected.
 Click **More info → Run anyway**.
 
-## Is it safe?
-
-- **All the code is right here.** Nothing is hidden: it's plain Python and JavaScript.
-- **The exe is built by GitHub, not on someone's PC.** Every release is made by the
-  [Build workflow](.github/workflows/build.yml) on GitHub's own machines, straight from
-  this code. You can see each build's log under [Actions](../../actions). A SHA256
-  hash is published next to every download so you can check your file matches.
-- **What it connects to:** YouTube Music (songs and info), lrclib.net (lyrics), and the
-  Discord app on your own PC (only if you leave Discord status on). That's it.
-- **Your data stays on your PC.** Playlists, likes and history are saved locally and
-  never uploaded. No accounts, no tracking, no analytics.
-- **No admin rights.** It installs into your own user folder (`%LOCALAPPDATA%\Programs\Umbra`).
-
-Some antivirus tools flag apps packed with PyInstaller with generic names like
-"Trojan.Generic" or "ML.Attribute". These are known false positives caused by how
-PyInstaller bundles Python into an exe. If you'd rather not trust the exe at all, run it
-from source instead (below).
-
 ## Run from source
 
 Needs Python 3.13.
