@@ -955,7 +955,7 @@ export function settingsView() {
 
   root.append(settingsSection("about", "note", "About", null,
     h("div.about-umbra",
-      h("img", { src: "/static/img/umbra.svg", alt: "" }),
+      h("img", { src: "/static/img/umbra.svg?v=2", alt: "" }),
       h("div",
         h("div.about-name", "Umbra ", h("span", `v${APP_VERSION}`)),
         h("div.setting-desc", "Music from YouTube Music. Synced lyrics from LRCLIB and YouTube Music.")))));

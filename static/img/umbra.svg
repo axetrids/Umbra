@@ -1,19 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Measured from the reference: ring tilted 30 degrees, 3.4x wider than tall,
+       thick bright ends, thin edges top and bottom, the top-centre dimmer. -->
   <defs>
-    <radialGradient id="g" cx="0.5" cy="0.5" r="0.6">
-      <stop offset="0.3" stop-color="#bdbdbd"/>
-      <stop offset="1" stop-color="#ffffff"/>
-    </radialGradient>
-    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.25"/></filter>
+    <filter id="haze" x="-50%" y="-100%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="glow" x="-30%" y="-80%" width="160%" height="260%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="soft" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="1.1"/>
+    </filter>
+    <filter id="fade" x="-50%" y="-100%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <mask id="ring" maskUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600">
+      <rect x="-300" y="-300" width="600" height="600" fill="#000"/>
+      <ellipse cx="0" cy="0" rx="236" ry="71" fill="#fff"/>
+      <ellipse cx="0" cy="-2" rx="200" ry="59.5" fill="#000"/>
+      <!-- the top-centre of the ring is dimmer -->
+      <ellipse cx="0" cy="-70" rx="120" ry="28" fill="#000" opacity="0.65" filter="url(#fade)"/>
+    </mask>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#000"/>
-  <g fill="none" stroke="url(#g)" filter="url(#soft)">
-    <circle cx="32" cy="32" r="27.0" stroke-width="2.7"/>
-    <circle cx="32" cy="32" r="22.3" stroke-width="2.2"/>
-    <circle cx="32" cy="32" r="18.5" stroke-width="1.8"/>
-    <circle cx="32" cy="32" r="15.5" stroke-width="1.4"/>
-    <circle cx="32" cy="32" r="13.2" stroke-width="1.05"/>
-    <circle cx="32" cy="32" r="11.5" stroke-width="0.75"/>
-    <circle cx="32" cy="32" r="10.3" stroke-width="0.5"/>
+  <rect width="512" height="512" rx="112" fill="#010101"/>
+  <g transform="translate(256 256) rotate(-30)">
+    <g filter="url(#haze)" opacity="0.35">
+      <rect x="-270" y="-110" width="540" height="220" fill="#fff" mask="url(#ring)"/>
+    </g>
+    <g filter="url(#glow)" opacity="0.8">
+      <rect x="-270" y="-110" width="540" height="220" fill="#fff" mask="url(#ring)"/>
+    </g>
+    <g filter="url(#soft)">
+      <rect x="-270" y="-110" width="540" height="220" fill="#e8e8e8" mask="url(#ring)"/>
+    </g>
   </g>
 </svg>
