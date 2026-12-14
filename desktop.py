@@ -45,6 +45,32 @@ logging.basicConfig(
 )
 log = logging.getLogger("umbra.desktop")
 
+
+
+def unblock_own_files() -> None:
+    """Files unzipped from a download carry Windows' "from the internet" mark
+    (a Zone.Identifier stream), and .NET refuses to load marked DLLs, so the
+    window can't open. Clear the mark on the app's own files before pywebview
+    loads .NET. Only runs for the packaged exe."""
+    if sys.platform != "win32" or not getattr(sys, "frozen", False):
+        return
+    root = Path(sys.executable).resolve().parent
+    cleared = 0
+    for path in root.rglob("*"):
+        if path.is_file() and path.suffix.lower() in (".dll", ".pyd", ".exe"):
+            try:
+                os.remove(f"{path}:Zone.Identifier")
+                cleared += 1
+            except FileNotFoundError:
+                pass
+            except OSError:
+                log.exception("couldn't clear the download mark on %s", path)
+    if cleared:
+        log.info("cleared the download mark on %s files", cleared)
+
+
+unblock_own_files()
+
 import uvicorn  # noqa: E402
 import webview  # noqa: E402
 

@@ -875,7 +875,7 @@ function toggleRow(label, desc, checked, onChange) {
   return h("label.setting-row", h("div.setting-text", h("div.setting-label", label), desc ? h("div.setting-desc", desc) : null), h("span.switch", input, h("span.slider")));
 }
 
-const APP_VERSION = "1.0";
+const APP_VERSION = "1.0.1";
 
 function settingsSection(id, iconName, title, sub, ...body) {
   return h("section.settings-section", { id: `set-${id}` },
